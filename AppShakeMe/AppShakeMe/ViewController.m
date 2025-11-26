@@ -40,6 +40,24 @@
         self.timerLabel.text = [NSString stringWithFormat:@"%i",timerInt];
         self.scoreLabel.text = [NSString stringWithFormat:@"%i", scoreInt];
         self.imageView.image = [UIImage imageNamed:@"Face1"];
+        [self.startButton setTitle:@"Start Game" forState:UIControlStateNormal];
+
+        self.startButton.titleLabel.font = [UIFont fontWithName:@"Futura-Bold" size:30];
+
+    }
+}
+
+-(void)motionBegan:(UIEventSubtype)motion withEvent:(UIEvent *)event{
+    if(event.subtype == UIEventSubtypeMotionShake){
+        if(gameMode == 1){
+            scoreInt++;
+            self.scoreLabel.text = [NSString stringWithFormat:@"%i",scoreInt];
+            if(imageInt > 12){
+                imageInt = 1;
+            }
+            self.imageView.image = [UIImage imageNamed:[NSString stringWithFormat:@"Face%i",imageInt]];
+            imageInt++;
+        }
     }
 }
 
@@ -52,7 +70,7 @@
         self.startButton.enabled = YES;
         self.startButton.alpha = 1.0;
         [self.startButton setTitle:@"Restart" forState:UIControlStateNormal];
-        
+        self.startButton.titleLabel.font = [UIFont fontWithName:@"Futura-Bold" size:30];
     }
 }
 @end
